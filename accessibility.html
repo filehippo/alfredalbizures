@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Accessibility | Alfred Albizures</title>
+  <meta name="description" content="How alfredalbizures.com is built to be usable by everyone, and how to report a problem." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alfredalbizures.com/accessibility.html" />
+  <meta name="theme-color" content="#FF385C" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FF385C'/%3E%3Ctext x='50' y='73' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial,Helvetica,sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #FF385C;
+      --red-text: #E00B41;
+      --text:     #222222;
+      --text-2:   #484848;
+      --text-3:   #717171;
+      --border:   #DDDDDD;
+      --bg:       #FFFFFF;
+      --bg-2:     #F7F7F7;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 2000;
+      background: var(--bg);
+      color: var(--red-text);
+      border: 2px solid var(--red-text);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--red-text);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    header.top {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--red);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    main { outline: none; }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 2rem) 4rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .lede {
+      font-size: 1.1rem;
+      color: var(--text-2);
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    p { color: var(--text-2); margin-bottom: 1rem; }
+
+    ul { margin: 0 0 1rem 1.25rem; color: var(--text-2); }
+    li { margin-bottom: 0.5rem; }
+
+    a { color: var(--red-text); }
+    a:hover { text-decoration: none; }
+
+    .fine {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-3);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+      font-size: 0.85rem;
+      color: var(--text-3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    footer a { color: var(--red-text); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="/">alfred albizures</a>
+</header>
+
+<main id="main" tabindex="-1" class="page">
+  <h1>Accessibility</h1>
+  <p class="lede">I want everyone to be able to use this site, including people who browse with a screen reader, a keyboard, or screen magnification.</p>
+
+  <h2>Tell me about a problem</h2>
+  <p>If something here is hard to use, email <a href="mailto:alfredalbizures@gmail.com?subject=Accessibility">alfredalbizures@gmail.com</a>. Tell me which page you were on and what went wrong, and the device or assistive technology you use if you're happy to share it. If you need any information from this site in another format, ask and I'll send it to you.</p>
+
+  <h2>What I aim for</h2>
+  <p>My goal is to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. On this site:</p>
+  <ul>
+    <li>Everything works with a keyboard, including the photo viewer, and you can always see where you are.</li>
+    <li>A "Skip to content" link appears when you start tabbing, so you can jump past the navigation.</li>
+    <li>Text has enough contrast against its background, and nothing relies on colour alone to make sense.</li>
+    <li>Images that carry meaning have text descriptions; decorative graphics are hidden from screen readers.</li>
+    <li>The video has captions describing its sound, and it has no dialogue.</li>
+    <li>Pages reflow when zoomed in and work on small screens.</li>
+    <li>The moving lines behind the header stop automatically if your device is set to reduce motion.</li>
+    <li>No accessibility overlay or plugin is used.</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <p>The deployment map is built with Leaflet and OpenStreetMap. It can be panned and zoomed with a keyboard, but the map image itself is not readable by a screen reader. Every location shown on it is also written out in the text and colour key beside it, so no information is only available inside the map.</p>
+
+  <h2>What this doesn't cover</h2>
+  <p>This statement is about this website. Projects linked from here — including <a href="https://thatsdoneright.com/">That's Done Right</a>, <a href="https://indigotransistor.com/">Indigo Transistor</a>, and the Retriv app — are separate and have their own statements. If you have trouble with any of them, email me at the same address and I'll help.</p>
+
+  <p class="fine">Last reviewed December 12, 2026. I tested this site myself against WCAG 2.2 AA. It has not been audited by an outside firm.</p>
+</main>
+
+<footer>
+  <span>© 2026 Alfred Albizures · Houston, TX</span>
+  <span><a href="/">Home</a></span>
+</footer>
+
+</body>
+</html>

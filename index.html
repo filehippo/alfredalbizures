@@ -124,6 +124,7 @@
     :root {
       --red:       #FF385C;
       --red-dark:  #E00B41;
+      --red-text:  #E00B41;   /* AA-contrast red for small text (4.89:1 on white) */
       --red-light: #FF5A5F;
       --red-bg:    #FFF0F1;
       --text:      #222222;
@@ -141,6 +142,49 @@
     }
 
     html { scroll-behavior: smooth; }
+
+    /* Keyboard users land here first */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 2000;
+      background: var(--bg);
+      color: var(--red-text);
+      border: 2px solid var(--red-text);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    #main:focus { outline: none; }
+
+    /* Visible focus for keyboard users across the site */
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--red-text);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Honour the OS "reduce motion" setting */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -400,7 +444,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--red);
+      color: var(--red-text);
       margin-bottom: 0.6rem;
       display: flex;
       align-items: center;
@@ -527,7 +571,7 @@
     .exp-company {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--red);
+      color: var(--red-text);
       margin-bottom: 1.1rem;
     }
 
@@ -602,7 +646,7 @@
 
     .stag.hot {
       background: var(--red-bg);
-      color: var(--red);
+      color: var(--red-text);
       border-color: rgba(255,56,92,0.2);
     }
 
@@ -649,7 +693,7 @@
     .edu-school {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--red);
+      color: var(--red-text);
       margin-bottom: 0.15rem;
     }
 
@@ -781,7 +825,7 @@
     .contact-item:hover {
       box-shadow: var(--shadow-md);
       transform: translateY(-3px);
-      color: var(--red);
+      color: var(--red-text);
     }
 
     .contact-item svg { width: 22px; height: 22px; color: var(--red); }
@@ -802,7 +846,7 @@
       gap: 0.5rem;
     }
 
-    footer .logo-foot { font-weight: 800; color: var(--red); font-size: 1rem; }
+    footer .logo-foot { font-weight: 800; color: var(--red-text); font-size: 1rem; }
 
     /* ── OPORTUN PHOTO GRID ── */
     .card-photos {
@@ -852,7 +896,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--red);
+      color: var(--red-text);
       margin: 1.5rem 0 0.6rem;
     }
 
@@ -1083,7 +1127,7 @@
     .project-type {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--red);
+      color: var(--red-text);
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -1116,7 +1160,7 @@
       margin-top: 0.75rem;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--red);
+      color: var(--red-text);
       text-decoration: none;
       transition: gap 0.2s;
     }
@@ -1203,8 +1247,10 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav>
+<nav aria-label="Main">
   <a href="#hero" class="nav-logo">alfred albizures</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
@@ -1216,6 +1262,8 @@
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
 <section id="hero">
@@ -1329,7 +1377,9 @@
         <div class="photo-slot"><img src="done1.webp" loading="lazy" decoding="async" alt="That's Done Right branded crew jacket" /></div>
         <div class="photo-slot"><img src="done2.webp" loading="lazy" decoding="async" alt="That's Done Right crew on-site" /></div>
         <div class="photo-slot">
-          <video controls preload="none" playsinline poster="done4-poster.webp">
+          <video controls preload="none" playsinline poster="done4-poster.webp"
+                 aria-label="That's Done Right crew cutting a lawn — 17 second clip, no dialogue">
+            <track kind="captions" src="done4.vtt" srclang="en" label="English" default>
             <source src="done4.mp4" type="video/mp4">
           </video>
         </div>
@@ -1726,16 +1776,16 @@
         <div class="edu-school">CompTIA</div>
         <div class="edu-year">Certified IT Professional</div>
         <div style="margin-top:0.75rem;display:grid;grid-template-columns:1fr 1fr;gap:0.35rem 1.25rem;">
-          <div style="font-size:0.7rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;">Candidate ID</div>
-          <div style="font-size:0.7rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;">Certified</div>
+          <div style="font-size:0.7rem;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:0.06em;">Candidate ID</div>
+          <div style="font-size:0.7rem;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:0.06em;">Certified</div>
           <div style="font-size:0.82rem;font-weight:600;color:var(--text);">COMP001020400959</div>
           <div style="font-size:0.82rem;font-weight:600;color:var(--text);">Jan 31, 2025</div>
-          <div style="font-size:0.7rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;">Renewal Date</div>
-          <div style="font-size:0.7rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;">Expiration</div>
+          <div style="font-size:0.7rem;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:0.06em;">Renewal Date</div>
+          <div style="font-size:0.7rem;font-weight:700;color:var(--red-text);text-transform:uppercase;letter-spacing:0.06em;">Expiration</div>
           <div style="font-size:0.82rem;font-weight:600;color:var(--text);">Jan 31, 2025</div>
           <div style="font-size:0.82rem;font-weight:600;color:var(--text);">Jan 31, 2028</div>
         </div>
-        <a href="CompTIAcertificate.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-size:0.8rem;font-weight:600;color:var(--red);text-decoration:none;">
+        <a href="CompTIAcertificate.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.75rem;font-size:0.8rem;font-weight:600;color:var(--red-text);text-decoration:none;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           Click here to see certification
         </a>
@@ -1762,7 +1812,7 @@
         <span class="award-badge">🥇 Best Design Track</span>
         <span class="award-badge">☁️ Best Use of Microsoft Azure</span>
       </div>
-      <a href="https://devpost.com/software/shelterize" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;font-size:0.82rem;font-weight:600;color:var(--red);text-decoration:none;">
+      <a href="https://devpost.com/software/shelterize" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;font-size:0.82rem;font-weight:600;color:var(--red-text);text-decoration:none;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         View project on Devpost
       </a>
@@ -1838,7 +1888,7 @@
       </a>
     </div>
     <p class="reveal" style="margin-top:2rem;">
-      <a href="Alfred-Albizures-Resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.9rem;font-weight:700;color:var(--red);text-decoration:none;">
+      <a href="Alfred-Albizures-Resume.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.9rem;font-weight:700;color:var(--red-text);text-decoration:none;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         View my resume (PDF)
       </a>
@@ -1846,10 +1896,12 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <span class="logo-foot">alfred albizures</span>
-  <span>© 2026 · Made with <span style="color:#FF385C;">♥</span> in Houston, TX · <a href="https://github.com/filehippo" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">github.com/filehippo</a></span>
+  <span>© 2026 · Made with <span style="color:#FF385C;">♥</span> in Houston, TX · <a href="https://github.com/filehippo" target="_blank" rel="noopener" style="color:var(--red-text);text-decoration:none;">github.com/filehippo</a> · <a href="accessibility.html" style="color:var(--red-text);text-decoration:none;">Accessibility</a></span>
 </footer>
 
 <script>
@@ -1979,6 +2031,9 @@
   var offset = 0;
   var rafId  = null;
 
+  // Respect the OS "reduce motion" setting: draw the lines once, never animate.
+  var calmQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   function resize() {
     var hero = canvas.parentElement;
     canvas.width  = hero.offsetWidth;
@@ -2020,6 +2075,8 @@
     }
     ctx.stroke();
 
+    if (calmQuery.matches) { rafId = null; return; }
+
     offset += speed;
     rafId = requestAnimationFrame(draw);
   }
@@ -2042,8 +2099,8 @@
 </script>
 
 <!-- ── LIGHTBOX ── -->
-<div id="lb-overlay">
-  <button class="lb-close-btn" id="lb-close" aria-label="Close">&#x2715;</button>
+<div id="lb-overlay" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close-btn" id="lb-close" aria-label="Close photo viewer">&#x2715;</button>
   <button class="lb-nav-btn" id="lb-prev" aria-label="Previous">&#8592;</button>
   <img id="lb-img" src="" alt="Photo" />
   <button class="lb-nav-btn" id="lb-next" aria-label="Next">&#8594;</button>
@@ -2068,18 +2125,27 @@
     lbNext.disabled = (idx === group.length - 1);
   }
 
+  var lastFocused = null;
+
   function openLb(srcs, startIdx) {
     group = srcs;
     idx   = startIdx;
+    lastFocused = document.activeElement;
     show();
+    overlay.hidden = false;
     overlay.classList.add('lb-open');
     document.body.style.overflow = 'hidden';
+    lbClose.focus();
   }
 
   function closeLb() {
     overlay.classList.remove('lb-open');
+    overlay.hidden = true;
     document.body.style.overflow = '';
     lbImg.src = '';
+    // Send focus back to the thumbnail the viewer came from
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    lastFocused = null;
   }
 
   function prev() { if (idx > 0) { idx--; show(); } }
@@ -2089,7 +2155,9 @@
   document.querySelectorAll('.card-photos').forEach(function (grid) {
     var imgs = grid.querySelectorAll('.photo-slot img');
     imgs.forEach(function (img, i) {
-      img.parentElement.addEventListener('click', function () {
+      var slot = img.parentElement;
+
+      function open() {
         var srcs = [];
         imgs.forEach(function (s) {
           if (s.src && s.naturalWidth > 0) srcs.push(s.src);
@@ -2098,6 +2166,19 @@
         // Clamp index in case some images failed to load
         var realIdx = Math.min(i, srcs.length - 1);
         openLb(srcs, realIdx);
+      }
+
+      // Reachable and operable by keyboard, not just mouse
+      slot.setAttribute('tabindex', '0');
+      slot.setAttribute('role', 'button');
+      slot.setAttribute('aria-label', 'Enlarge photo: ' + (img.alt || 'photo'));
+
+      slot.addEventListener('click', open);
+      slot.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          open();
+        }
       });
     });
   });
@@ -2117,6 +2198,23 @@
     if (e.key === 'Escape')      closeLb();
     if (e.key === 'ArrowLeft')   prev();
     if (e.key === 'ArrowRight')  next();
+
+    // Keep Tab inside the dialog while it is open
+    if (e.key === 'Tab') {
+      var focusable = [lbClose, lbPrev, lbNext].filter(function (el) {
+        return el && !el.disabled && el.offsetParent !== null;
+      });
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last  = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      } else if (focusable.indexOf(document.activeElement) === -1) {
+        e.preventDefault(); first.focus();
+      }
+    }
   });
 }());
 </script>
